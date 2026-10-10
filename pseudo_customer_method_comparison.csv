@@ -1,0 +1,8 @@
+,Overlap rule (>=2 shared),DBSCAN,HDBSCAN
+pseudo-customers,1120.0,1130.0,956.0
+with 2+ orders,71.0,151.0,372.0
+repeat rate (2+ orders),0.06339285714285714,0.1336283185840708,0.3891213389121339
+orders inside repeat groups,0.35723039215686275,0.40012254901960786,0.6421568627450981
+largest group (orders),58.0,139.0,12.0
+multi-order groups spanning >1 month,0.0,100.0,263.0
+revenue of top 1% groups,0.3814309911244234,0.4733439015950471,0.1903970426499338
