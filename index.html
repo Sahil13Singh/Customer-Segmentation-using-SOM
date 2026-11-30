@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="How a UK giftware wholesaler used self-organizing maps to segment trade accounts and estimate guest shopping patterns.">
+<title>Customer Segmentation | Online Retail II</title>
+<style>
+  :root { color-scheme: dark; --bg: #101820; --panel: #19252f; --text: #f1f6f8; --muted: #bdcbd5; --line: #40515e; --trade: #89e7ce; --guest: #ffcc91; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 1rem/1.6 system-ui, sans-serif; }
+  .wrap { width: min(70rem, 92%); margin-inline: auto; }
+  nav, footer { padding-block: 1.25rem; display: flex; flex-wrap: wrap; gap: .65rem 1.5rem; }
+  nav { border-bottom: 1px solid var(--line); }
+  a { color: var(--trade); text-underline-offset: .2em; }
+  a:focus-visible { outline: 2px solid var(--guest); outline-offset: .3rem; }
+  header { padding-block: clamp(2.75rem, 8vw, 6rem) 2.5rem; }
+  h1, h2 { font-family: Georgia, serif; font-weight: 500; line-height: 1.08; margin: 0; }
+  h1 { font-size: clamp(2.85rem, 8vw, 6.2rem); max-width: 14ch; letter-spacing: -.045em; }
+  h2 { font-size: clamp(2rem, 5vw, 3.35rem); letter-spacing: -.025em; }
+  h3 { margin: 0; font-size: 1rem; }
+  p { margin: .6rem 0 0; }
+  .eyebrow { color: var(--trade); text-transform: uppercase; letter-spacing: .12em; margin: 0 0 .7rem; font-size: .875rem; font-weight: 650; }
+  .intro { max-width: 60ch; font-size: 1.15rem; }
+  .intro, .note, .segment p, dd { color: var(--muted); }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: 1rem; margin: 0; }
+  .stats div { border-top: 2px solid var(--trade); padding: 1rem; background: var(--panel); }
+  .stats dt { font-size: 1.75rem; font-weight: 700; }
+  dd { margin: 0; }
+  section { margin-block: 3.5rem; }
+  .cohorts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 28rem), 1fr)); gap: 1rem; margin-top: 1.25rem; }
+  article { --accent: var(--trade); background: var(--panel); border: 1px solid var(--line); border-top: 3px solid var(--accent); padding: clamp(1rem, 3.5vw, 1.7rem); }
+  .guest { --accent: var(--guest); }
+  article h3 { color: var(--accent); font-size: 1.25rem; }
+  .segments { padding: 0; margin: 1.25rem 0 0; list-style: none; }
+  .segment + .segment { margin-top: 1.2rem; }
+  .segment strong { display: flex; justify-content: space-between; gap: .75rem; }
+  .segment p { margin-top: .2rem; }
+  meter { display: block; width: 100%; height: .7rem; margin-top: .3rem; appearance: none; }
+  meter::-webkit-meter-bar { background: #344653; border: 0; border-radius: 1rem; }
+  meter::-webkit-meter-optimum-value { background: var(--accent); border-radius: 1rem; }
+  meter::-moz-meter-bar { background: var(--accent); border-radius: 1rem; }
+  ol { max-width: 74ch; padding-left: 1.35rem; }
+  ol li + li { margin-top: .75rem; }
+  .batch { padding: 1.25rem 1.5rem; border-left: 3px solid var(--guest); background: var(--panel); max-width: 74ch; }
+  footer { border-top: 1px solid var(--line); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav aria-label="Page navigation">
+    <a href="#segments">Segments</a>
+    <a href="#method">Method</a>
+    <a href="https://github.com/Sahil13Singh/Customer-Segmentation-using-SOM">GitHub repository</a>
+  </nav>
+  <main>
+    <header>
+      <p class="eyebrow">Online Retail II case study</p>
+      <h1>Who are our customers?</h1>
+      <p class="intro">Self-organizing maps reveal how customers of a UK giftware wholesaler differ in ordering habits, basket size and returns. The project profiles trade accounts and estimates shopping patterns from anonymous orders.</p>
+    </header>
+    <dl class="stats" aria-label="Dataset at a glance">
+      <div><dt>1,067,371</dt><dd>Invoice lines</dd></div>
+      <div><dt>53,628</dt><dd>Invoices</dd></div>
+      <div><dt>43</dt><dd>Countries</dd></div>
+      <div><dt>22.8%</dt><dd>Of lines missing a customer ID</dd></div>
+    </dl>
+    <section id="segments">
+      <h2>Customer segments</h2>
+      <p class="note">Each bar shows a segment’s share of product revenue within its cohort.</p>
+      <div class="cohorts">
+        <article>
+          <h3>Identified customers</h3>
+          <p>5,852 accounts · £17.43M in product revenue</p>
+          <ul class="segments">
+            <li class="segment"><strong><span>Core wholesale</span><span>69%</span></strong><meter min="0" max="100" value="69" aria-label="Core wholesale revenue share"></meter><p>2,686 accounts · Median of 6 orders</p></li>
+            <li class="segment"><strong><span>Importer / pallet buyer</span><span>22%</span></strong><meter min="0" max="100" value="22" aria-label="Importer revenue share"></meter><p>512 accounts · Mostly outside the UK</p></li>
+            <li class="segment"><strong><span>Lapsed &amp; consumer-like</span><span>6%</span></strong><meter min="0" max="100" value="6" aria-label="Lapsed and consumer-like revenue share"></meter><p>2,547 accounts · Median of 1 order</p></li>
+            <li class="segment"><strong><span>Returner</span><span>3%</span></strong><meter min="0" max="100" value="3" aria-label="Returner revenue share"></meter><p>107 accounts · Median of 67% of value returned</p></li>
+          </ul>
+        </article>
+        <article class="guest">
+          <h3>Guest segments (estimates)</h3>
+          <p>1,133 estimated shoppers · £182K in product revenue</p>
+          <ul class="segments">
+            <li class="segment"><strong><span>Repeat web wholesaler</span><span>57%</span></strong><meter min="0" max="100" value="57" aria-label="Repeat web wholesaler revenue share"></meter><p>27 estimated shoppers · Median of 13 orders</p></li>
+            <li class="segment"><strong><span>Party-planner basket</span><span>33%</span></strong><meter min="0" max="100" value="33" aria-label="Party-planner revenue share"></meter><p>150 estimated shoppers · £150 median average order value</p></li>
+            <li class="segment"><strong><span>Single-gift buyer</span><span>9%</span></strong><meter min="0" max="100" value="9" aria-label="Single-gift buyer revenue share"></meter><p>928 estimated shoppers · £9 median average order value</p></li>
+            <li class="segment"><strong><span>Web returner</span><span>1%</span></strong><meter min="0" max="100" value="1" aria-label="Web returner revenue share"></meter><p>28 estimated shoppers · 94% median return rate</p></li>
+          </ul>
+        </article>
+      </div>
+    </section>
+    <section id="method">
+      <h2>From orders to segments</h2>
+      <ol>
+        <li>Use customer IDs for known accounts. For guest orders, merge invoices with the same country and timestamp, then set aside orders with more than 50 product lines.</li>
+        <li>Within each country and calendar month, link guest orders that share at least two product codes. Each connected group represents an estimated shopper.</li>
+        <li>Train a self-organizing map on 11 standardized shopping features per cohort. Cluster the map’s neuron weights with K-means. The silhouette score selected four segments for each cohort.</li>
+      </ol>
+      <aside class="batch">
+        <h3>£2.49M in batch orders needs attribution</h3>
+        <p>The guest segment figures exclude consolidated batch orders, which account for 93% of guest product revenue. The project recommends reconciling those batches against platform order references.</p>
+      </aside>
+    </section>
+  </main>
+  <footer>
+    <a href="https://github.com/Sahil13Singh/Customer-Segmentation-using-SOM/blob/main/README.md">Project write-up and notebook guide</a>
+  </footer>
+</div>
+</body>
+</html>
